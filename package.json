@@ -1,0 +1,40 @@
+{
+  "name": "skill-audit",
+  "version": "1.0.0",
+  "description": "Fast, strictly defensive CLI security scanner for SKILL.md files, skill directories, GitHub repositories, and MCP configs before installation.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "skill-audit": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "start": "node dist/cli.js",
+    "scan:safe": "node dist/cli.js examples/safe",
+    "scan:suspicious": "node dist/cli.js examples/suspicious",
+    "scan:danger": "node dist/cli.js examples/danger"
+  },
+  "keywords": [
+    "security",
+    "cli",
+    "skill.md",
+    "mcp",
+    "prompt-injection",
+    "audit"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
